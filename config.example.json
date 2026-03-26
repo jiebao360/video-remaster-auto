@@ -1,0 +1,27 @@
+{
+  "jimeng": {
+    "api_key": "your_jimeng_api_key",
+    "api_base": "https://api.jimeng.ai/v1",
+    "style": "pencil_sketch",
+    "strength": 0.8
+  },
+  
+  "github": {
+    "token": "your_github_token",
+    "username": "your_github_username",
+    "auto_publish": true
+  },
+  
+  "ffmpeg": {
+    "path": "/usr/bin/ffmpeg",
+    "detect_threshold": 30,
+    "min_shot_duration": 2
+  },
+  
+  "output": {
+    "base_dir": "~/videos/remaster",
+    "frame_quality": 95,
+    "save_original": true,
+    "save_shots": true
+  }
+}
