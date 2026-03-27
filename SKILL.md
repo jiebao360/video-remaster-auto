@@ -1,13 +1,13 @@
 ---
 name: video-remaster-auto
-description: 视频自动复刻拆解技能 - 下载视频、拆解分镜、截图首帧、jimeng-ai 生成彩铅风格、生成 Seedance 提示词、自动发布 GitHub
+description: 视频自动复刻拆解技能 - 下载视频、拆解分镜、截图首帧、jimeng-ai 生成彩铅风格、生成 Seedance 提示词
 ---
 
 # 🎬 视频自动复刻拆解技能
 
 ## 概述
 
-一键式视频复刻拆解自动化技能。从抖音视频链接开始，自动完成下载、分镜拆解、首帧截图、jimeng-ai 图生图（黑白彩铅风格）、Seedance 提示词生成，最后自动发布到 GitHub。
+一键式视频复刻拆解自动化技能。从抖音视频链接开始，自动完成下载、分镜拆解、首帧截图、jimeng-ai 图生图（黑白彩铅风格）、Seedance 提示词生成。
 
 ### 🎯 核心价值
 
@@ -15,7 +15,6 @@ description: 视频自动复刻拆解技能 - 下载视频、拆解分镜、截�
 - **智能分镜**: 自动识别视频镜头切换点
 - **彩铅风格**: jimeng-ai 图生图生成黑白彩铅风格
 - **提示词生成**: 自动生成 Seedance 2.0 格式提示词
-- **GitHub 发布**: 自动创建仓库并发布完整复刻方案
 
 ---
 
@@ -46,10 +45,7 @@ description: 视频自动复刻拆解技能 - 下载视频、拆解分镜、截�
 - 包含完整镜头信息
 - 支持中文/英文
 
-### 6️⃣ GitHub 发布
-- 自动创建仓库
-- 上传所有文件（视频/截图/提示词）
-- 生成 README 文档
+
 
 ---
 
@@ -63,13 +59,11 @@ python3 ~/.openclaw/skills/video-remaster-auto/scripts/remaster.py \
   --url "https://v.douyin.com/xxxxx/" \
   --output "~/videos/remaster"
 
-# 完整用法（包含 GitHub 发布）
+# 指定 jimeng API Key
 python3 ~/.openclaw/skills/video-remaster-auto/scripts/remaster.py \
   --url "https://v.douyin.com/xxxxx/" \
   --output "~/videos/remaster" \
-  --jimeng-api-key "your_key" \
-  --github-token "your_token" \
-  --publish-github
+  --jimeng-api-key "your_key"
 ```
 
 ### 交互式用法
@@ -118,12 +112,6 @@ https://v.douyin.com/xxxxx/
     ├─ 分镜列表
     ├─ 所有提示词
     └─ 执行建议
-    ↓
-【7】GitHub 自动发布
-    ├─ 创建仓库
-    ├─ 上传所有文件
-    ├─ 生成 README
-    └─ 返回仓库链接
 ```
 
 ---
@@ -150,8 +138,7 @@ https://v.douyin.com/xxxxx/
 │   ├── prompt_002.json
 │   └── ...
 ├── remaster_report.md              # 完整报告
-├── shot_list.json                  # 分镜列表
-└── README.md                       # GitHub README
+└── shot_list.json                  # 分镜列表
 ```
 
 ---
@@ -169,12 +156,6 @@ https://v.douyin.com/xxxxx/
     "api_base": "https://api.jimeng.ai/v1",
     "style": "pencil_sketch",
     "strength": 0.8
-  },
-  
-  "github": {
-    "token": "your_github_token",
-    "username": "your_github_username",
-    "auto_publish": true
   },
   
   "ffmpeg": {
@@ -198,11 +179,6 @@ https://v.douyin.com/xxxxx/
 1. 访问 https://jimeng.volcengine.com/
 2. 注册/登录账号
 3. 进入控制台获取 API Key
-
-**GitHub Token**:
-1. 访问 https://github.com/settings/tokens
-2. 创建 Personal Access Token
-3. 勾选 repo 权限
 
 ---
 
@@ -240,11 +216,8 @@ https://v.douyin.com/sJj3rk44H5k/
 📝 步骤 5/7: 生成 Seedance 提示词
 ✅ 已生成 5 个分镜提示词
 
-📊 步骤 6/7: 生成完整报告
+📊 步骤 6/6: 生成完整报告
 ✅ 报告已保存：remaster_report.md
-
-🚀 步骤 7/7: 发布到 GitHub
-✅ 仓库已创建：https://github.com/your-username/remaster-7603635788504485146
 
 🎉 复刻完成！
 ```
@@ -403,8 +376,7 @@ python3 scripts/jimeng_stylize.py --input frames/frame_001.jpg --retry
 | 首帧截图 | < 10 秒 | 本地处理 |
 | jimeng-ai 生成 | 30-60 秒/张 | API 调用 |
 | 提示词生成 | < 5 秒 | 本地处理 |
-| GitHub 发布 | 30-60 秒 | 依赖网络 |
-| **单视频完整流程** | **5-10 分钟** | 端到端 |
+| **单视频完整流程** | **3-8 分钟** | 端到端 |
 
 ---
 
@@ -417,7 +389,6 @@ python3 scripts/jimeng_stylize.py --input frames/frame_001.jpg --retry
 
 ### ⚠️ API 限制
 - **jimeng-ai**: 每日免费额度有限
-- **GitHub**: 注意 API 调用频率
 - **抖音解析**: 避免短时间大量请求
 
 ### ⚠️ 隐私保护
@@ -437,7 +408,6 @@ python3 scripts/jimeng_stylize.py --input frames/frame_001.jpg --retry
 | 分镜脚本 | `~/.openclaw/skills/video-remaster-auto/scripts/shot_detect.py` |
 | jimeng 脚本 | `~/.openclaw/skills/video-remaster-auto/scripts/jimeng_stylize.py` |
 | 提示词脚本 | `~/.openclaw/skills/video-remaster-auto/scripts/prompt_gen.py` |
-| GitHub 脚本 | `~/.openclaw/skills/video-remaster-auto/scripts/github_publish.py` |
 
 ---
 
@@ -445,7 +415,8 @@ python3 scripts/jimeng_stylize.py --input frames/frame_001.jpg --retry
 
 | 版本 | 日期 | 更新内容 |
 |------|------|----------|
-| v1.0 | 2026-03-26 | 初始版本，整合视频下载、分镜拆解、截图、jimeng-ai、Seedance 提示词、GitHub 发布 |
+| v1.1 | 2026-03-27 | 移除 GitHub 发布功能，专注于本地视频复刻拆解 |
+| v1.0 | 2026-03-26 | 初始版本，整合视频下载、分镜拆解、截图、jimeng-ai、Seedance 提示词 |
 
 ---
 
